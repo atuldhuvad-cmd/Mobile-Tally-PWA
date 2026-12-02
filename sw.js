@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'mobile-tally-shell-';
-const CACHE_NAME = 'mobile-tally-shell-v34';
-const BUILD_ASSET_PATHS = ["assets/html2canvas.esm-QH1iLAAe.js","assets/index-BgLtbhRJ.css","assets/index-DK8WDEEg.js","assets/index.es-C7OuTM_1.js","assets/pdf-C1gUo6dv.js","assets/pdf.worker.min-CHFwMXne.mjs","assets/purify.es-CAi2OJFm.js","assets/xlsx-BGhuli8m.js"];
+const CACHE_NAME = 'mobile-tally-shell-v35';
+const BUILD_ASSET_PATHS = ["assets/html2canvas.esm-QH1iLAAe.js","assets/index-B7T3k5l-.js","assets/index-BgLtbhRJ.css","assets/index.es-C5ifU5EB.js","assets/pdf-C1gUo6dv.js","assets/pdf.worker.min-CHFwMXne.mjs","assets/purify.es-CAi2OJFm.js","assets/xlsx-BGhuli8m.js"];
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const APP_SHELL = new URL(BASE_PATH, self.location.origin).toString();
 const SHELL = [
@@ -27,7 +27,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match(APP_SHELL)));
+    event.respondWith(fetch(event.request, { cache: 'no-cache' }).catch(() => caches.match(APP_SHELL)));
     return;
   }
   event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request).then(async (response) => {
